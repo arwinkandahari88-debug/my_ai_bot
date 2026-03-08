@@ -1,0 +1,21 @@
+import telebot
+import google.generativeai as genai
+
+# دلته خپل پټ کوډونه واچوئ
+TELEGRAM_TOKEN = "ستاسو_د_ټیلیګرام_ټوکن"
+GEMINI_API_KEY = "AIzaSy..." # هغه کوډ چې په تېرو عکسونو کې مو جوړ کړ
+
+genai.configure(api_key=GEMINI_API_KEY)
+model = genai.GenerativeModel('gemini-1.5-flash')
+bot = telebot.TeleBot(TELEGRAM_TOKEN)
+
+@bot.message_handler(func=lambda message: True)
+def chat(message):
+    try:
+        prompt = f"ته یو هوښیار افغان همکار یې. مهرباني وکړه لاندې خبرې ته په پښتو ځواب ورکړه: {message.text}"
+        response = model.generate_content(prompt)
+        bot.reply_to(message, response.text)
+    except Exception as e:
+        bot.reply_to(message, "بښنه غواړم، یو څه تخنیکي ستونزه شته.")
+
+bot.polling()
