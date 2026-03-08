@@ -2,8 +2,8 @@ import telebot
 import google.generativeai as genai
 
 # دلته خپل پټ کوډونه واچوئ
-TELEGRAM_TOKEN = "ستاسو_د_ټیلیګرام_ټوکن"
-GEMINI_API_KEY = "AIzaSy..." # هغه کوډ چې په تېرو عکسونو کې مو جوړ کړ
+TELEGRAM_TOKEN = "8778730001:AAHOmcV-qrSpaTZ8MDgX87h1gcOrODsYbOs"
+GEMINI_API_KEY = "AIzaSyABtwVimvc44I1ahRmMB25tat54SD_YFrA
 
 genai.configure(api_key=GEMINI_API_KEY)
 model = genai.GenerativeModel('gemini-1.5-flash')
